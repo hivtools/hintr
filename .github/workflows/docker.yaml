@@ -77,6 +77,8 @@ jobs:
             NAOMI_OPTIONS_REF=${{ steps.naomi.outputs.naomi_options }}
           cache-from: type=registry,ref=ghcr.io/${{env.TAG_SERVER_GHCR}}:buildcache
           cache-to: type=registry,ref=ghcr.io/${{env.TAG_SERVER_GHCR}}:buildcache,mode=max,ignore-error=true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ghcr.io/${{env.TAG_SERVER_GHCR}}:${{steps.extract_branch.outputs.CI_BRANCH}}
             ${{ github.event_name != 'pull_request' && format('ghcr.io/{0}:latest', env.TAG_SERVER_GHCR) || '' }}
@@ -125,6 +127,8 @@ jobs:
             NAOMI_REF=${{ steps.naomi.outputs.naomi }}
             NAOMI_OPTIONS_REF=${{ steps.naomi.outputs.naomi_options }}
           cache-from: type=registry,ref=ghcr.io/${{env.TAG_SERVER_GHCR}}:buildcache
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ghcr.io/${{env.TAG_WORKER_GHCR}}:${{steps.extract_branch.outputs.CI_BRANCH}}
             ${{ github.event_name != 'pull_request' && format('ghcr.io/{0}:latest', env.TAG_WORKER_GHCR) || '' }}
